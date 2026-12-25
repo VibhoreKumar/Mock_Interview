@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f6ead3;
+  --color-ink: #2f2e2c;
+  --color-leaf: #5fbf6f;
+  --color-sand: #e6dcc8;
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+body {
+  background: linear-gradient(#fbf7ef, var(--color-cream)) fixed;
+  color: var(--color-ink);
+}
+
+@layer components {
+  .card { @apply my-4 rounded-3xl border border-sand bg-white p-6; }
+  .btn { @apply cursor-pointer rounded-full border border-sand bg-white px-6 py-3 font-bold disabled:cursor-default disabled:opacity-50; }
+  .btn-primary { @apply border-leaf bg-leaf text-white; }
+  .tag { @apply inline-block rounded-lg bg-cream px-3 py-1 text-sm; }
+}
