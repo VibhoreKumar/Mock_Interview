@@ -1,8 +1,16 @@
+<<<<<<< HEAD
 # SpeakUp: Voice Mock Interview (Frontend Demo)
 
 A basic web app for practising interview answers aloud. It reads each question, captures your spoken or typed answer, and lists your answers at the end.
 
 This is a partial submission for the Full Stack Developer assignment. Only the frontend is built. Answers are not evaluated or scored.
+=======
+# SpeakUp: Voice Mock Interview
+
+A basic web app for practising interview answers aloud. It reads each question, captures your spoken or typed answer, and lists your answers at the end.
+
+This is a partial submission for the Full Stack Developer assignment. The frontend and account sign-in are built. Interview data is still stored in the browser. Answers are not evaluated or scored.
+>>>>>>> be721ed (Add mock interview frontend)
 
 ## Features
 - Choose one or more topics: React, Node.js, DSA, System Design, SQL
@@ -43,7 +51,12 @@ npm run build
 npm start
 ```
 
+<<<<<<< HEAD
 No environment variables or API keys are needed.
+=======
+### Database
+Accounts need a Postgres database (for example, Neon). Copy `.env.example` to `.env.local`, set `DATABASE_URL`, then run `npm run db:setup` once. On Vercel, add `DATABASE_URL` in the project settings.
+>>>>>>> be721ed (Add mock interview frontend)
 
 ## Architecture
 ```
@@ -64,7 +77,19 @@ Flow: setup creates a session in the browser, the interview saves each answer to
 Questions come from a small sample set in `lib/providers/questions.ts`. The app is not connected to MargdarshakAI.
 
 ## API routes and database
+<<<<<<< HEAD
 None. There is no backend or database. Each session is stored in the browser as:
+=======
+| Method | Route | Does |
+|---|---|---|
+| POST | `/api/auth/signup` | Create an account and sign in |
+| POST | `/api/auth/login` | Sign in |
+| POST | `/api/auth/logout` | Sign out |
+
+Tables: `users` and `auth_sessions` (see `lib/db/schema.sql`). Passwords are hashed with scrypt, and only a hash of each session token is stored.
+
+Each interview session is still stored in the browser as:
+>>>>>>> be721ed (Add mock interview frontend)
 
 ```ts
 { id: string; questions: string[]; answers: string[] }
@@ -84,12 +109,22 @@ None. There is no backend or database. Each session is stored in the browser as:
 
 ## Known limitations
 - No AI evaluation, scores, strengths or improvement areas
+<<<<<<< HEAD
 - No backend APIs or database
 - No difficulty setting or target role
 - No login; answers stay in one browser on one device
 
 ## Possible improvements
 1. Server routes for sessions and answers, with a Postgres database
+=======
+- Interview answers are not saved in the database
+- No password reset, email verification or sign-in rate limit
+- No difficulty setting or target role
+- Answers stay in one browser and are not separated by account
+
+## Possible improvements
+1. Server routes to save sessions and answers in Postgres
+>>>>>>> be721ed (Add mock interview frontend)
 2. Server-side speech to text
 3. LLM evaluation with a structured report
 4. Difficulty and role settings, and more questions

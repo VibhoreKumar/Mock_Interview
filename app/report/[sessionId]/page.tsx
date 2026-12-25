@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import RequireUser from "@/components/RequireUser";
 import Report from "@/components/Report";
 
 type Props = { params: Promise<{ sessionId: string }> };
@@ -10,8 +10,8 @@ async function Content({ params }: Props) {
 
 export default function Page(props: Props) {
   return (
-    <Suspense fallback={<p>Loading…</p>}>
+    <RequireUser>
       <Content {...props} />
-    </Suspense>
+    </RequireUser>
   );
 }
